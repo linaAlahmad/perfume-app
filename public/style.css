@@ -1,0 +1,54 @@
+body {
+  font-family: Tahoma;
+  text-align: center;
+  background: #3a3939;
+}
+h1, h2 {
+    color:#d4af37;
+}
+input, button {
+  padding: 8px;
+  margin: 5px;
+  border-radius: 5px;
+}
+
+.perfumes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  background: white;
+  border: 1px solid #ccc;
+  margin: 10px;
+  width: 220px;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+button {
+  background-color: black;
+  color: #d4af37;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+
+button:hover {
+  color: #fff;
+  background-color: #222;
+  box-shadow: 0 0 20px #d4af37, 0 0 30px #d4af37 inset;
+  text-shadow: 0 0 5px #d4af37;
+}

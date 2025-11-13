@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Fein Parfums</title>
+        <link rel="stylesheet" href="/style.css">
+
+    </head>
+    <body>
+        <h1>Parfümliste</h1>
+        <input id="keyword" type="text" name="search" placeholder="finden Sie ein Parfüm">
+        <button onclick="ideas()">suchen</button>
+        <ul id="results"></ul>
+
+      <div class="perfumes">
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsvY5dNnfzuQBJKA4GctimEOblamYe9JsePw&s">
+            <p>Tom Ford - Signature - Black Orchid - Eau de Parfum</p>
+            <p>149,80€</p>
+        </div>
+
+        <div class="card">
+            <img src="https://assets.atida.com/transform/bee7d7cf-757d-4a86-8f85-f35fc227f5ff/Carolina-Herrera-Good-Girl-Supreme-Eau-De-Parfum-50-ml?io=transform:extend,width:600,height:600">
+            <p>Carolina Herrera Good Girl Supreme Eau de Parfum</p>
+            <p>109,99€</p>
+
+        </div>
+      </div>
+        <br>
+
+        <form id="add">
+        <h2>Einen neuen Duft hinzufügen</h2>
+        <input id="name" name="name" placeholder="Parfümname"><br>
+        <input id="brand" name="brand" placeholder="Brand"><br>
+        <button onclick="sendData()" type="submit">Add</button>
+        </form>
+        
+        
+<script>
+      
+      async function ideas() {
+        const keyword = document.getElementById("keyword").value;
+        const res = await fetch("/search", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ keyword }),
+        });
+
+        const data = await res.json();
+        const list = document.getElementById("results")
+         list.innerHTML ="";
+        data.forEach(id => {
+          const li = document.createElement("li");
+          li.textContent = ` ${id.name}  ${id.brand} ${id.type} `;
+          list.appendChild(li);
+        });
+      }
+        async function sendData() {
+            const name = document.getElementById("name").value;
+            const brand = document.getElementById("brand").value;
+
+            const response =await fetch("/add",{
+                method: "post",
+                headers:{"Content-type": "application/json"},
+                body: JSON.stringify({name, brand})
+            });
+            const results = await response.json();
+            console.log("Perfume added successfully")
+                     
+        };
+    </script>
+    </body>
+</html>
